@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English to Malayalam Translator | Beautiful & Fast</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- General Styling & Variables --- */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #ffffff;
+            --placeholder-color: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Attractive gradient background */
+            background: var(--primary-gradient);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        /* --- Main Container with Glassmorphism --- */
+        .container {
+            background: var(--glass-bg);
+            /* Glassmorphism effect */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem 3rem;
+            width: 100%;
+            max-width: 750px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header h1 {
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-weight: 400;
+            color: var(--placeholder-color);
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- Translator Box --- */
+        .translator-box {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-section, .output-section {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            position: relative; /* For positioning the copy button */
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            font-size: 1.1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        textarea::placeholder {
+            color: var(--placeholder-color);
+        }
+
+        textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        #malayalam-text {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            padding-right: 50px; /* Make space for the copy button */
+        }
+
+        /* --- Action Section --- */
+        .action-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        #translate-btn {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(245, 87, 108, 0.4);
+        }
+
+        #translate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(245, 87, 108, 0.6);
+        }
+
+        #translate-btn:active {
+            transform: translateY(0);
+        }
+
+        /* --- Copy Button --- */
+        #copy-btn {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.2rem;
+        }
+
+        #copy-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- Loading Spinner --- */
+        .loading-spinner {
+            display: none; /* Hidden by default */
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--text-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* --- Copy Success Message --- */
+        #copy-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px); /* Start off-screen */
+            background-color: #4caf50;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 1000;
+        }
+
+        #copy-message.show {
+            transform: translateX(-50%) translateY(0); /* Move to final position */
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <h1>English to Malayalam Translator</h1>
+            <p>Type in English and see the magic happen in Malayalam.</p>
+        </header>
+
+        <div class="translator-box">
+            <div class="input-section">
+                <label for="english-text">English</label>
+                <textarea id="english-text" placeholder="Enter text to translate..."></textarea>
+            </div>
+
+            <div class="action-section">
+                <button id="translate-btn">Translate</button>
+                <div id="loading-spinner" class="loading-spinner"></div>
+            </div>
+
+            <div class="output-section">
+                <label for="malayalam-text">Malayalam</label>
+                <textarea id="malayalam-text" readonly placeholder="Translation will appear here..."></textarea>
+                <button id="copy-btn" title="Copy to clipboard">📋</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="copy-message">Copied!</div>
+
+    <script>
+        // Get references to the HTML elements
+        const englishTextInput = document.getElementById('english-text');
+        const malayalamTextOutput = document.getElementById('malayalam-text');
+        const translateBtn = document.getElementById('translate-btn');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const copyBtn = document.getElementById('copy-btn');
+        const copyMessage = document.getElementById('copy-message');
+
+        // Add a click event listener to the translate button
+        translateBtn.addEventListener('click', () => {
+            const textToTranslate = englishTextInput.value.trim();
+
+            if (!textToTranslate) {
+                alert('Please enter some text to translate.');
+                return;
+            }
+
+            translateText(textToTranslate);
+        });
+
+        // Add a click event listener to the copy button
+        copyBtn.addEventListener('click', () => {
+            const textToCopy = malayalamTextOutput.value;
+            if (!textToCopy) {
+                // Optionally, alert the user there's nothing to copy
+                return;
+            }
+            copyToClipboard(textToCopy);
+        });
+
+        /**
+         * Translates text from English to Malayalam using the MyMemory API.
+         * @param {string} text - The English text to translate.
+         */
+        async function translateText(text) {
+            // Show loading spinner and clear previous output
+            loadingSpinner.style.display = 'block';
+            translateBtn.disabled = true; // Disable button during request
+            malayalamTextOutput.value = '';
+
+            const apiUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ml`;
+
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+
+                if (data.responseStatus === 200) {
+                    const translatedText = data.responseData.translatedText;
+                    malayalamTextOutput.value = translatedText;
+                } else {
+                    malayalamTextOutput.value = 'Error: Could not translate the text.';
+                    console.error('Translation API Error:', data);
+                }
+            } catch (error) {
+                malayalamTextOutput.value = 'Error: A network error occurred.';
+                console.error('Fetch Error:', error);
+            } finally {
+                // Hide the loading spinner and re-enable button
+                loadingSpinner.style.display = 'none';
+                translateBtn.disabled = false;
+            }
+        }
+        
+        /**
+         * Copies the given text to the user's clipboard and shows a success message.
+         * @param {string} text - The text to copy.
+         */
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Show the success message
+                copyMessage.classList.add('show');
+                
+                // Hide the message after 2 seconds
+                setTimeout(() => {
+                    copyMessage.classList.remove('show');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+                alert('Failed to copy text.');
+            });
+        }
+    </script>
+</body>
+</html>

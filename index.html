@@ -3,329 +3,1360 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English to Malayalam Translator | Beautiful & Fast</title>
+    <title>eFootball 2026 | Official Tournament</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* --- General Styling & Variables --- */
+        /* --- General Styles & Variables --- */
         :root {
-            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --glass-bg: rgba(255, 255, 255, 0.15);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --text-color: #ffffff;
-            --placeholder-color: rgba(255, 255, 255, 0.6);
+            --primary-bg: #0a0e27; /* Darker blue for eFootball theme */
+            --secondary-bg: #151932;
+            --card-bg: #1e2139;
+            --primary-color: #ffffff;
+            --accent-color: #00a8e8; /* eFootball blue */
+            --accent-hover: #0088c8;
+            --text-dim: #8892b0;
+            --font-heading: 'Rajdhani', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+            --success-color: #00c853; /* Bright green for completed */
+            --warning-color: #00c853; /* Green for upcoming as requested */
+            --danger-color: #ff4444;
+            --efootball-red: #e74c3c; /* eFootball red accent */
         }
 
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            /* Attractive gradient background */
-            background: var(--primary-gradient);
-            color: var(--text-color);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 1rem;
+            font-family: var(--font-body);
+            background-color: var(--primary-bg);
+            color: var(--primary-color);
+            line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        /* --- Main Container with Glassmorphism --- */
         .container {
-            background: var(--glass-bg);
-            /* Glassmorphism effect */
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid var(--glass-border);
-            padding: 2.5rem 3rem;
-            width: 100%;
-            max-width: 750px;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            text-align: center;
-            animation: fadeIn 0.6s ease-out;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        header h1 {
+        h1, h2, h3 {
+            font-family: var(--font-heading);
             font-weight: 700;
-            font-size: 2.2rem;
-            margin-bottom: 0.5rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            color: var(--primary-color);
         }
 
-        header p {
-            font-weight: 400;
-            color: var(--placeholder-color);
-            margin-bottom: 2.5rem;
+        /* --- Header & Navigation --- */
+        .main-header {
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.98) 0%, rgba(21, 25, 50, 0.98) 100%);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent-color);
+            box-shadow: 0 4px 20px rgba(0, 168, 232, 0.2);
         }
 
-        /* --- Translator Box --- */
-        .translator-box {
+        .header-content {
             display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        .input-section, .output-section {
-            display: flex;
-            flex-direction: column;
-            text-align: left;
-            position: relative; /* For positioning the copy button */
-        }
-
-        label {
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
             text-transform: uppercase;
             letter-spacing: 1px;
-        }
-
-        textarea {
-            width: 100%;
-            min-height: 150px;
-            padding: 1.2rem;
-            border-radius: 12px;
-            border: 1px solid var(--glass-border);
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-color);
-            font-size: 1.1rem;
-            font-family: inherit;
-            resize: vertical;
-            transition: all 0.3s ease;
-        }
-
-        textarea::placeholder {
-            color: var(--placeholder-color);
-        }
-
-        textarea:focus {
-            outline: none;
-            background: rgba(255, 255, 255, 0.2);
-            border-color: rgba(255, 255, 255, 0.5);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
-        }
-
-        #malayalam-text {
-            font-family: 'Noto Sans Malayalam', sans-serif;
-            padding-right: 50px; /* Make space for the copy button */
-        }
-
-        /* --- Action Section --- */
-        .action-section {
             display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .main-nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav a:hover, .main-nav a.active {
+            color: var(--accent-color);
+        }
+
+        .main-nav a:hover::after, .main-nav a.active::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background-image: linear-gradient(135deg, rgba(10, 14, 39, 0.9) 0%, rgba(21, 25, 50, 0.9) 100%), 
+                              url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 1.5rem;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 168, 232, 0.1) 0%, rgba(231, 76, 60, 0.1) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+            color: white;
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0, 168, 232, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 168, 232, 0.4);
+            background: linear-gradient(135deg, var(--accent-hover) 0%, var(--accent-color) 100%);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            box-shadow: none;
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 168, 232, 0.4);
+        }
+
+        /* --- Section Styles --- */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-subtitle {
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- Tournament Stats --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, var(--secondary-bg) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(0, 168, 232, 0.2);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-color);
+            box-shadow: 0 12px 40px rgba(0, 168, 232, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            font-family: var(--font-heading);
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* --- Teams Section --- */
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 168, 232, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        .team-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--card-bg) 100%);
+            border-bottom: 1px solid #333;
+            text-align: center;
+        }
+
+        .team-logo-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .team-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            background-color: #fff;
+            padding: 10px;
+        }
+
+        .fallback-logo {
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .team-name {
+            font-size: 1.3rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+        }
+
+        .team-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .team-stat:last-child {
+            border-bottom: none;
+        }
+
+        .team-stat-label {
+            color: var(--text-dim);
+        }
+
+        .team-stat-value {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .team-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--warning-color);
+            color: var(--primary-bg);
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .titles-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
             margin-top: 0.5rem;
         }
 
-        #translate-btn {
-            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            border: none;
-            padding: 1rem 2.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-radius: 50px;
+        /* Team specific colors for fallbacks */
+        .fallback-mancity { background: linear-gradient(135deg, #6CABDD, #1C2C5B); }
+        .fallback-psg { background: linear-gradient(135deg, #004170, #ED4E10); }
+        .fallback-arsenal { background: linear-gradient(135deg, #EF0107, #DB0007); }
+        .fallback-liverpool { background: linear-gradient(135deg, #C8102E, #00B2A9); }
+        .fallback-barca { background: linear-gradient(135deg, #A50044, #004D98); }
+        .fallback-real { background: linear-gradient(135deg, #FEBE10, #862633); }
+        .fallback-chelsea { background: linear-gradient(135deg, #034694, #DBA732); }
+        .fallback-inter { background: linear-gradient(135deg, #000000, #0066CC); }
+
+        /* --- Schedule Section --- */
+        .schedule-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            color: var(--primary-color);
+            border-radius: 5px;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px 0 rgba(245, 87, 108, 0.4);
-        }
-
-        #translate-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px 0 rgba(245, 87, 108, 0.6);
-        }
-
-        #translate-btn:active {
-            transform: translateY(0);
-        }
-
-        /* --- Copy Button --- */
-        #copy-btn {
-            position: absolute;
-            bottom: 15px;
-            right: 15px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid var(--glass-border);
-            color: var(--text-color);
-            border-radius: 8px;
-            padding: 8px 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-size: 1.2rem;
-        }
-
-        #copy-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        /* --- Loading Spinner --- */
-        .loading-spinner {
-            display: none; /* Hidden by default */
-            width: 40px;
-            height: 40px;
-            border: 4px solid rgba(255, 255, 255, 0.3);
-            border-top: 4px solid var(--text-color);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* --- Copy Success Message --- */
-        #copy-message {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px); /* Start off-screen */
-            background-color: #4caf50;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 50px;
+            font-family: var(--font-heading);
             font-weight: 600;
-            opacity: 0;
-            transition: all 0.4s ease;
-            z-index: 1000;
+            text-transform: uppercase;
         }
 
-        #copy-message.show {
-            transform: translateX(-50%) translateY(0); /* Move to final position */
-            opacity: 1;
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            border-color: var(--accent-color);
         }
 
+        /* --- Enhanced Table Styles --- */
+        .matches-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 2rem;
+            font-family: var(--font-heading);
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .matches-table th {
+            background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--card-bg) 100%);
+            color: var(--accent-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            padding: 18px 15px;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .matches-table td {
+            padding: 16px 15px;
+            border-bottom: 1px solid rgba(136, 146, 176, 0.1);
+            vertical-align: middle;
+        }
+
+        .matches-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .matches-table tr:hover {
+            background-color: rgba(0, 168, 232, 0.08);
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+
+        .matches-table a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .matches-table a:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .match-status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-live {
+            background-color: var(--danger-color);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .status-upcoming {
+            background-color: var(--warning-color); /* Now green */
+            color: white;
+        }
+
+        .status-completed {
+            background-color: var(--success-color); /* Green */
+            color: white;
+        }
+
+        /* --- News Section --- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .news-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 168, 232, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-card-content {
+            padding: 1.5rem;
+        }
+
+        .news-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-card .date {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .news-card .excerpt {
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* --- Enhanced Standings Table --- */
+        .standings-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 2rem;
+            font-family: var(--font-heading);
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .standings-table th {
+            background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--card-bg) 100%);
+            color: var(--accent-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            padding: 18px 10px;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .standings-table td {
+            padding: 14px 10px;
+            border-bottom: 1px solid rgba(136, 146, 176, 0.1);
+            vertical-align: middle;
+        }
+
+        .standings-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .standings-table tr:hover {
+            background-color: rgba(0, 168, 232, 0.08);
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+
+        .position {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--text-dim);
+            width: 40px;
+        }
+
+        .position.gold { 
+            color: #ffd700; 
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        .position.silver { 
+            color: #c0c0c0; 
+            text-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+        }
+        .position.bronze { 
+            color: #cd7f32; 
+            text-shadow: 0 0 10px rgba(205, 127, 50, 0.5);
+        }
+
+        .team-name-cell {
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+            padding-left: 15px;
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            background-color: #111;
+            color: var(--text-dim);
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+            border-top: 2px solid var(--accent-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-dim);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            .main-header { padding: 1rem; }
+            .main-nav ul { gap: 1rem; }
+            .main-nav a { font-size: 0.9rem; }
+            .hero-buttons { flex-direction: column; }
+            .matches-table, .standings-table {
+                font-size: 0.8rem;
+            }
+            .matches-table th, .matches-table td,
+            .standings-table th, .standings-table td {
+                padding: 10px 5px;
+            }
+            .team-name-cell {
+                font-size: 0.9rem;
+            }
+            .position {
+                font-size: 1.1rem;
+            }
+            .footer-links { flex-direction: column; gap: 1rem; }
+        }
     </style>
 </head>
 <body>
 
-    <main class="container">
-        <header>
-            <h1>English to Malayalam Translator</h1>
-            <p>Type in English and see the magic happen in Malayalam.</p>
-        </header>
+    <header class="main-header">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <i class="fas fa-trophy"></i>
+                eFootball 2026
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#teams">Teams</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#standings">Standings</a></li>
+                    <li><a href="#news">News</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
-        <div class="translator-box">
-            <div class="input-section">
-                <label for="english-text">English</label>
-                <textarea id="english-text" placeholder="Enter text to translate..."></textarea>
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>eFootball 2026</h1>
+                <p>The World's Best eFootball Teams Battle for Glory</p>
+                <div class="hero-buttons">
+                    <a href="#schedule" class="cta-button">
+                        <i class="fas fa-calendar"></i>
+                        View Schedule
+                    </a>
+                    <a href="#teams" class="cta-button secondary">
+                        <i class="fas fa-users"></i>
+                        Meet Teams
+                    </a>
+                </div>
             </div>
+        </section>
 
-            <div class="action-section">
-                <button id="translate-btn">Translate</button>
-                <div id="loading-spinner" class="loading-spinner"></div>
-            </div>
+        <div class="container">
+            <!-- Tournament Stats -->
+            <section class="section">
+                <h2 class="section-title">Tournament Overview</h2>
+                <p class="section-subtitle">Live statistics and tournament information</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Teams</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">Matches</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Stages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">$500K</div>
+                        <div class="stat-label">Prize Pool</div>
+                    </div>
+                </div>
+            </section>
 
-            <div class="output-section">
-                <label for="malayalam-text">Malayalam</label>
-                <textarea id="malayalam-text" readonly placeholder="Translation will appear here..."></textarea>
-                <button id="copy-btn" title="Copy to clipboard">📋</button>
-            </div>
+            <!-- Teams Section -->
+            <section id="teams" class="section">
+                <h2 class="section-title">Participating Teams</h2>
+                <p class="section-subtitle">Meet the elite teams competing for the championship</p>
+                <div class="teams-grid">
+                    <div class="team-card">
+                        <div class="team-badge">Seed 1</div>
+                        <div class="team-header">
+                            <div class="team-logo-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" 
+                                     alt="Manchester City" 
+                                     class="team-logo"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="fallback-logo fallback-mancity">
+                                    <i class="fas fa-city"></i>
+                                </div>
+                            </div>
+                            <div class="team-name">Manchester City</div>
+                            <div class="titles-badge">2 Titles</div>
+                        </div>
+                        <div class="team-info">
+                            <div class="team-stat">
+                                <span class="team-stat-label">Region</span>
+                                <span class="team-stat-value">Europe</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Ranking</span>
+                                <span class="team-stat-value">#1</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Notable Player</span>
+                                <span class="team-stat-value">Kevin98</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-badge">Seed 2</div>
+                        <div class="team-header">
+                            <div class="team-logo-container">
+                                <img src="data:image/png;base64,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
+                                     alt="PSG" 
+                                     class="team-logo"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="fallback-logo fallback-psg">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                            </div>
+                            <div class="team-name">PSG</div>
+                            <div class="titles-badge">3 Titles</div>
+                        </div>
+                        <div class="team-info">
+                            <div class="team-stat">
+                                <span class="team-stat-label">Region</span>
+                                <span class="team-stat-value">Europe</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Ranking</span>
+                                <span class="team-stat-value">#2</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Notable Player</span>
+                                <span class="team-stat-value">DEMBELE 10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-badge">Seed 3</div>
+                        <div class="team-header">
+                            <div class="team-logo-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" 
+                                     alt="Arsenal" 
+                                     class="team-logo"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="fallback-logo fallback-arsenal">
+                                    <i class="fas fa-crosshairs"></i>
+                                </div>
+                            </div>
+                            <div class="team-name">Arsenal</div>
+                            <div class="titles-badge">1 Title</div>
+                        </div>
+                        <div class="team-info">
+                            <div class="team-stat">
+                                <span class="team-stat-label">Region</span>
+                                <span class="team-stat-value">Europe</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Ranking</span>
+                                <span class="team-stat-value">#3</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Notable Player</span>
+                                <span class="team-stat-value">Saka10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-badge">Seed 4</div>
+                        <div class="team-header">
+                            <div class="team-logo-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" 
+                                     alt="Liverpool" 
+                                     class="team-logo"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="fallback-logo fallback-liverpool">
+                                    <i class="fas fa-dove"></i>
+                                </div>
+                            </div>
+                            <div class="team-name">Liverpool</div>
+                            <div class="titles-badge">2 Titles</div>
+                        </div>
+                        <div class="team-info">
+                            <div class="team-stat">
+                                <span class="team-stat-label">Region</span>
+                                <span class="team-stat-value">Europe</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Ranking</span>
+                                <span class="team-stat-value">#4</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Notable Player</span>
+                                <span class="team-stat-value">CHIESA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-header">
+                            <div class="team-logo-container">
+                                <img src=data:image/png;base64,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
+                                     alt="Barcelona" 
+                                     class="team-logo"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="fallback-logo fallback-barca">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                            </div>
+                            <div class="team-name">Barcelona</div>
+                            <div class="titles-badge">6 Titles</div>
+                        </div>
+                        <div class="team-info">
+                            <div class="team-stat">
+                                <span class="team-stat-label">Region</span>
+                                <span class="team-stat-value">Europe</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Ranking</span>
+                                <span class="team-stat-value">#5</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Notable Player</span>
+                                <span class="team-stat-value">Lewy9</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-header">
+                            <div class="team-logo-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" 
+                                     alt="Real Madrid" 
+                                     class="team-logo"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="fallback-logo fallback-real">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                            </div>
+                            <div class="team-name">Real Madrid</div>
+                            <div class="titles-badge">4 Titles</div>
+                        </div>
+                        <div class="team-info">
+                            <div class="team-stat">
+                                <span class="team-stat-label">Region</span>
+                                <span class="team-stat-value">Europe</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Ranking</span>
+                                <span class="team-stat-value">#6</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Notable Player</span>
+                                <span class="team-stat-value">MBAPPE9</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-header">
+                            <div class="team-logo-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg" 
+                                     alt="Chelsea" 
+                                     class="team-logo"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="fallback-logo fallback-chelsea">
+                                    <i class="fas fa-lion"></i>
+                                </div>
+                            </div>
+                            <div class="team-name">Chelsea</div>
+                            <div class="titles-badge">1 Title</div>
+                        </div>
+                        <div class="team-info">
+                            <div class="team-stat">
+                                <span class="team-stat-label">Region</span>
+                                <span class="team-stat-value">Europe</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Ranking</span>
+                                <span class="team-stat-value">#7</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Notable Player</span>
+                                <span class="team-stat-value">ENZO 22</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-header">
+                            <div class="team-logo-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/FC_Internazionale_Milano_2021.svg/250px-FC_Internazionale_Milano_2021.svg.png" 
+                                     alt="Inter Milan" 
+                                     class="team-logo"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="fallback-logo fallback-inter">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                            </div>
+                            <div class="team-name">Inter Milan</div>
+                            <div class="titles-badge">0 Titles</div>
+                        </div>
+                        <div class="team-info">
+                            <div class="team-stat">
+                                <span class="team-stat-label">Region</span>
+                                <span class="team-stat-value">Europe</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Ranking</span>
+                                <span class="team-stat-value">#8</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="team-stat-label">Notable Player</span>
+                                <span class="team-stat-value">Lukaku9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schedule Section -->
+            <section id="schedule" class="section">
+                <h2 class="section-title">Match Schedule</h2>
+                <p class="section-subtitle">All tournament matches and timings</p>
+                
+                <div class="schedule-filters">
+                    <button class="filter-btn active" data-filter="all">All Matches</button>
+                    <button class="filter-btn" data-filter="quarter">Quarter-Finals</button>
+                    <button class="filter-btn" data-filter="semi">Semi-Finals</button>
+                    <button class="filter-btn" data-filter="final">Finals</button>
+                </div>
+
+                <table class="matches-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time (UTC)</th>
+                            <th>Match</th>
+                            <th>Stage</th>
+                            <th>Status</th>
+                            <th>Stream</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-stage="quarter">
+                            <td>FEB 15, 2026</td>
+                            <td>18:00</td>
+                            <td><strong>Barcelona</strong> vs <strong>Real Madrid</strong></td>
+                            <td>Quarter-Final</td>
+                            <td><span class="match-status status-upcoming">Upcoming</span></td>
+                            <td><a href="#"><i class="fas fa-play-circle"></i> Watch</a></td>
+                        </tr>
+                        <tr data-stage="quarter">
+                            <td>FEB 16, 2026</td>
+                            <td>18:00</td>
+                            <td><strong>Liverpool</strong> vs <strong>Inter Milan</strong></td>
+                            <td>Quarter-Final</td>
+                            <td><span class="match-status status-completed">Completed</span></td>
+                            <td><a href="#"><i class="fas fa-play-circle"></i> Watch</a></td>
+                        </tr>
+                        <tr data-stage="quarter">
+                            <td>FEB 17, 2026</td>
+                            <td>18:00</td>
+                            <td><strong>PSG</strong> vs <strong>Man City</strong></td>
+                            <td>Quarter-Final</td>
+                            <td><span class="match-status status-upcoming">Upcoming</span></td>
+                            <td><a href="#"><i class="fas fa-play-circle"></i> Watch</a></td>
+                        </tr>
+                        <tr data-stage="quarter">
+                            <td>FEB 18, 2026</td>
+                            <td>18:00</td>
+                            <td><strong>Arsenal</strong> vs <strong>Chelsea</strong></td>
+                            <td>Quarter-Final</td>
+                            <td><span class="match-status status-completed">Completed</span></td>
+                            <td><a href="#"><i class="fas fa-play-circle"></i> Watch</a></td>
+                        </tr>
+                        <tr data-stage="semi">
+                            <td>FEB 22, 2026</td>
+                            <td>19:00</td>
+                            <td><strong>Liverpool</strong> vs <strong>Chelsea</strong></td>
+                            <td>Semi-Final 1</td>
+                            <td><span class="match-status status-upcoming">Upcoming</span></td>
+                            <td><a href="#"><i class="fas fa-play-circle"></i> Watch</a></td>
+                        </tr>
+                        <tr data-stage="semi">
+                            <td>FEB 23, 2026</td>
+                            <td>19:00</td>
+                            <td><strong>TBD</strong> vs <strong>TBD</strong></td>
+                            <td>Semi-Final 2</td>
+                            <td><span class="match-status status-upcoming">Upcoming</span></td>
+                            <td><a href="#"><i class="fas fa-play-circle"></i> Watch</a></td>
+                        </tr>
+                        <tr data-stage="final">
+                            <td>FEB 26, 2026</td>
+                            <td>20:00</td>
+                            <td><strong>TBD</strong> vs <strong>TBD</strong></td>
+                            <td>Grand Final</td>
+                            <td><span class="match-status status-upcoming">Upcoming</span></td>
+                            <td><a href="#"><i class="fas fa-play-circle"></i> Watch</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Standings Section -->
+            <section id="standings" class="section">
+                <h2 class="section-title">Tournament Standings</h2>
+                <p class="section-subtitle">Current rankings and points table</p>
+                
+                <table class="standings-table">
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Team</th>
+                            <th>Played</th>
+                            <th>Won</th>
+                            <th>Drawn</th>
+                            <th>Lost</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="position gold">1</td>
+                            <td class="team-name-cell">Barcelona</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td class="position silver">2</td>
+                            <td class="team-name-cell">PSG</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td class="position bronze">3</td>
+                            <td class="team-name-cell">Real Madrid</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td class="position">4</td>
+                            <td class="team-name-cell">Manchester City</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td class="position">5</td>
+                            <td class="team-name-cell">Liverpool</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td class="position">6</td>
+                            <td class="team-name-cell">Arsenal</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td class="position">7</td>
+                            <td class="team-name-cell">Chelsea</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td class="position">8</td>
+                            <td class="team-name-cell">Inter Milan</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- News Section -->
+            <section id="news" class="section">
+                <h2 class="section-title">Latest News</h2>
+                <p class="section-subtitle">Stay updated with tournament news and updates</p>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070" alt="Quarter-Finals Draw">
+                        <div class="news-card-content">
+                            <h3>Barcelona Favored With Record 6 Titles</h3>
+                            <p class="date">November 10, 2026</p>
+                            <p class="excerpt">With the most tournament titles in history, Barcelona enters as the favorite despite being seeded 5th. Can they add a 7th title to their collection?</p>
+                        </div>
+                    </article>
+                    <article class="news-card">
+                        <img src="https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?q=80&w=2070" alt="Power Rankings">
+                        <div class="news-card-content">
+                            <h3>Real Madrid Aims for 5th Title</h3>
+                            <p class="date">November 9, 2026</p>
+                            <p class="excerpt">Real Madrid, with 4 tournament titles to their name, looks to close the gap on Barcelona's record. Their squad is stronger than ever this year.</p>
+                        </div>
+                    </article>
+                    <article class="news-card">
+                        <img src="https://images.unsplash.com/photo-1599588029397-2ffae684b1e1?q=80&w=2070" alt="Key Players">
+                        <div class="news-card-content">
+                            <h3>Key Players to Watch in the Knockout Stage</h3>
+                            <p class="date">November 8, 2026</p>
+                            <p class="excerpt">From Liverpool's prolific striker to Inter Milan's defensive wall, meet the players who will define their teams' fortunes.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
         </div>
     </main>
 
-    <div id="copy-message">Copied!</div>
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Rules</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy</a>
+            </div>
+            <p>&copy; 2026 eFootball 2026. All Rights Reserved.</p>
+            <p>This is a fictional website for demonstration purposes.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitch"></i></a>
+            </div>
+        </div>
+    </footer>
 
     <script>
-        // Get references to the HTML elements
-        const englishTextInput = document.getElementById('english-text');
-        const malayalamTextOutput = document.getElementById('malayalam-text');
-        const translateBtn = document.getElementById('translate-btn');
-        const loadingSpinner = document.getElementById('loading-spinner');
-        const copyBtn = document.getElementById('copy-btn');
-        const copyMessage = document.getElementById('copy-message');
-
-        // Add a click event listener to the translate button
-        translateBtn.addEventListener('click', () => {
-            const textToTranslate = englishTextInput.value.trim();
-
-            if (!textToTranslate) {
-                alert('Please enter some text to translate.');
-                return;
-            }
-
-            translateText(textToTranslate);
-        });
-
-        // Add a click event listener to the copy button
-        copyBtn.addEventListener('click', () => {
-            const textToCopy = malayalamTextOutput.value;
-            if (!textToCopy) {
-                // Optionally, alert the user there's nothing to copy
-                return;
-            }
-            copyToClipboard(textToCopy);
-        });
-
-        /**
-         * Translates text from English to Malayalam using the MyMemory API.
-         * @param {string} text - The English text to translate.
-         */
-        async function translateText(text) {
-            // Show loading spinner and clear previous output
-            loadingSpinner.style.display = 'block';
-            translateBtn.disabled = true; // Disable button during request
-            malayalamTextOutput.value = '';
-
-            const apiUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ml`;
-
-            try {
-                const response = await fetch(apiUrl);
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
                 }
-                const data = await response.json();
-
-                if (data.responseStatus === 200) {
-                    const translatedText = data.responseData.translatedText;
-                    malayalamTextOutput.value = translatedText;
-                } else {
-                    malayalamTextOutput.value = 'Error: Could not translate the text.';
-                    console.error('Translation API Error:', data);
-                }
-            } catch (error) {
-                malayalamTextOutput.value = 'Error: A network error occurred.';
-                console.error('Fetch Error:', error);
-            } finally {
-                // Hide the loading spinner and re-enable button
-                loadingSpinner.style.display = 'none';
-                translateBtn.disabled = false;
-            }
-        }
-        
-        /**
-         * Copies the given text to the user's clipboard and shows a success message.
-         * @param {string} text - The text to copy.
-         */
-        function copyToClipboard(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                // Show the success message
-                copyMessage.classList.add('show');
-                
-                // Hide the message after 2 seconds
-                setTimeout(() => {
-                    copyMessage.classList.remove('show');
-                }, 2000);
-            }).catch(err => {
-                console.error('Failed to copy text: ', err);
-                alert('Failed to copy text.');
             });
-        }
+        });
+
+        // Active navigation highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.main-nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Schedule filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const matches = document.querySelectorAll('.matches-table tbody tr');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                matches.forEach(match => {
+                    if (filter === 'all') {
+                        match.style.display = '';
+                    } else {
+                        const stage = match.getAttribute('data-stage');
+                        match.style.display = stage === filter ? '' : 'none';
+                    }
+                });
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.team-card, .news-card, .stat-card').forEach(card => {
+            observer.observe(card);
+        });
     </script>
 </body>
 </html>
